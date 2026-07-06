@@ -1,0 +1,119 @@
+{
+  "info": {
+    "name": "PulseNotify",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8000/api/auth/register/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "auth", "register/"]
+        },
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"alice\", \"password\": \"securepass\", \"email\": \"alice@example.com\"}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8000/api/auth/login/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "auth", "login/"]
+        },
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"alice\", \"password\": \"securepass\"}"
+        }
+      }
+    },
+    {
+      "name": "Alerts - List",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/alerts/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "alerts/"]
+        },
+        "header": [
+          {"key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE"}
+        ]
+      }
+    },
+    {
+      "name": "Alerts - Create",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8000/api/alerts/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "alerts/"]
+        },
+        "header": [
+          {"key": "Content-Type", "value": "application/json"},
+          {"key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"origin\": \"DEL\", \"destination\": \"BOM\", \"threshold_price\": 4500}"
+        }
+      }
+    },
+    {
+      "name": "Alerts - Delete",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8000/api/alerts/1/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "alerts", "1/"]
+        },
+        "header": [
+          {"key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE"}
+        ]
+      }
+    },
+    {
+      "name": "Flights - Price Mock Feed",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/flights/price/?route=DEL-BOM",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "flights", "price/"],
+          "query": [
+            {"key": "route", "value": "DEL-BOM"}
+          ]
+        }
+      }
+    },
+    {
+      "name": "Admin - Summary",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8000/api/admin/summary/",
+          "host": ["http://localhost:8000"],
+          "path": ["api", "admin", "summary/"]
+        },
+        "header": [
+          {"key": "Authorization", "value": "Bearer YOUR_TOKEN_HERE"}
+        ]
+      }
+    }
+  ]
+}
